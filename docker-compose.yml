@@ -1,0 +1,18 @@
+# Local PostgreSQL for development only.
+#   docker compose up -d
+#   DATABASE_URL=postgres://epicsoft:epicsoft@localhost:5432/epicsoft
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: epicsoft
+      POSTGRES_PASSWORD: epicsoft
+      POSTGRES_DB: epicsoft
+    ports:
+      - "5432:5432"
+    volumes:
+      - epicsoft-db:/var/lib/postgresql/data
+
+volumes:
+  epicsoft-db:
