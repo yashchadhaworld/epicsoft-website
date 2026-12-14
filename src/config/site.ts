@@ -61,6 +61,8 @@ export const siteConfig = {
       whatsapp_click: env("GOOGLE_ADS_LABEL_WHATSAPP"),
     },
     ga4Id: env("GA4_MEASUREMENT_ID"),
+    /** Digits only, so the ID can be placed in a script safely. */
+    metaPixelId: pick("META_PIXEL_ID", BUSINESS.META_PIXEL_ID).replace(/\D/g, ""),
     consentDefault: env("CONSENT_DEFAULT") === "granted" ? "granted" : "denied",
     searchConsoleVerification: env("GOOGLE_SITE_VERIFICATION"),
   },

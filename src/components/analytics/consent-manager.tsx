@@ -14,7 +14,7 @@ const OPTIONS: { key: keyof ConsentState; label: string; description: string }[]
   {
     key: "marketing",
     label: "Advertising measurement",
-    description: "Tells us which Google Ads campaigns lead to enquiries, so we can stop paying for ones that don't.",
+    description: "Tells us which Google and Meta (Facebook, Instagram) ads lead to enquiries, and lets us show our ads to past visitors.",
   },
   {
     key: "functional",

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { sanitizeParams, track } from "@/lib/analytics";
+import { metaEventFor, sanitizeParams, track } from "@/lib/analytics";
 import { DUMMY_HASH, hashPassword, passwordProblem, verifyPassword } from "@/lib/password";
 
 describe("passwords", () => {
@@ -61,5 +61,23 @@ describe("analytics", () => {
     } finally {
       delete (globalThis as { window?: unknown }).window;
     }
+  });
+});
+
+describe("meta pixel events", () => {
+  test("an enquiry becomes a Lead with only the form type and service", () => {
+    const clean = sanitizeParams({ form_type: "quote", service: "saas-development", page_type: "service" });
+    assert.deepEqual(metaEventFor("generate_lead", clean), ["Lead", { content_category: "quote", content_name: "saas-development" }]);
+  });
+
+  test("calls and messages become Contact, bookings become Schedule", () => {
+    assert.deepEqual(metaEventFor("phone_click", {}), ["Contact", { content_name: "phone" }]);
+    assert.deepEqual(metaEventFor("whatsapp_click", {}), ["Contact", { content_name: "whatsapp" }]);
+    assert.deepEqual(metaEventFor("consultation_booked", {}), ["Schedule", {}]);
+  });
+
+  test("events Meta doesn't need are not sent, so nothing is double-counted", () => {
+    assert.equal(metaEventFor("quote_requested", {}), null);
+    assert.equal(metaEventFor("lead_details_added", { budget_band: "large" }), null);
   });
 });

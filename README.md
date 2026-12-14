@@ -203,6 +203,19 @@ All events are pushed to the `dataLayer`. Parameters are restricted to an allow-
 
 Without GTM, set `GA4_MEASUREMENT_ID`, `GOOGLE_ADS_CONVERSION_ID` and the `GOOGLE_ADS_LABEL_*` values instead; the site then sends the same events through gtag.js.
 
+### Meta (Facebook and Instagram) Pixel
+
+The pixel ID is `META_PIXEL_ID` in `src/config/business.ts` (the "Epicsoft" dataset in Events Manager); an environment variable of the same name overrides it. The pixel loads only after a visitor allows **Advertising measurement** in the cookie banner, and stops sending if they withdraw it. It sends:
+
+| Meta event | When |
+| --- | --- |
+| `PageView` | Every page, including pages opened without a full reload |
+| `Lead` | Step 1 of any enquiry form succeeds (`content_category` = form type, `content_name` = service) |
+| `Contact` | Call, WhatsApp or email link tapped |
+| `Schedule` | A meeting is booked in the embedded scheduler |
+
+Automatic button tracking (`autoConfig`) is off, and no names, emails or phone numbers are sent. Keep **Automatic advanced matching** off in Events Manager unless you update the privacy policy first. In Ads Manager, optimise lead campaigns for the `Lead` event. Once your own domain is connected, verify it under Business settings → Brand safety → Domains.
+
 ### Optimising for qualified enquiries, not cheap form fills
 
 Form submissions alone teach Google's bidding to find people who fill forms. To optimise for enquiries that turn into projects, feed back what happens after the form:

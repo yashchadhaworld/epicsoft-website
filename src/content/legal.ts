@@ -15,7 +15,7 @@ export const LEGAL_DOCS: Record<LegalSlug, { title: string; description: string;
     title: "Privacy Policy",
     description: "How {{companyName}} collects, uses and protects personal information submitted through this website and in our business relationships.",
     body: `
-[[REVIEW: This policy reflects how the website is built: an enquiry form, optional cookies for Google Analytics and Google Ads, optional live chat, and a staff CRM. Confirm it matches your actual providers, retention periods and the privacy laws that apply to your business (for example US state laws, India's Digital Personal Data Protection Act 2023, and the GDPR if you market to people in Europe).]]
+[[REVIEW: This policy reflects how the website is built: an enquiry form, optional cookies for Google Analytics, Google Ads and the Meta Pixel, optional live chat, and a staff CRM. Confirm it matches your actual providers, retention periods and the privacy laws that apply to your business (for example US state laws, India's Digital Personal Data Protection Act 2023, and the GDPR if you market to people in Europe).]]
 
 [[REVIEW: Confirm with your lawyer which company is responsible for (the "controller" or, under India's DPDP Act, the "data fiduciary" for) enquiries from each country, and whether the two companies need an agreement between them for sharing enquiry data.]]
 
@@ -45,13 +45,17 @@ We do not sell your personal information, and we do not add you to marketing mai
 
 If you arrived through a Google Ads advertisement and later become a qualified enquiry or a customer, we may report that outcome to Google Ads together with the ad click identifier, so we can measure which campaigns work. We do not send your name, email address, phone number or project description to Google in these reports.
 
+If you allow advertising cookies, we also use the Meta Pixel from Meta Platforms, which runs Facebook and Instagram. It tells us which of our ads on those apps lead to visits and enquiries. Meta receives the pages you visit on this website, technical details such as your IP address and browser type, and a note when you call, message or send an enquiry. We do not send Meta your name, email address, phone number or project description.
+
+[[REVIEW: Keep "Automatic advanced matching" turned off in Meta Events Manager (Settings of the Epicsoft dataset). If you turn it on, Meta collects hashed email addresses and phone numbers from the form, and this section and the cookie banner must say so first.]]
+
 [[REVIEW: If you later enable Google Ads "enhanced conversions", which send hashed email addresses or phone numbers, update this section and your cookie consent text before turning it on.]]
 
 ## Remarketing
 
 [[REVIEW: Keep this section only if you use remarketing or other audience features in Google Ads or Google Analytics (for example "Google signals" or remarketing lists). Google requires this disclosure when those features are on. Delete it, and the remarketing paragraph in the Cookie Policy, if you only measure conversions.]]
 
-With your permission, we use remarketing in Google Ads and Google Analytics to show our ads to people who have visited our website. Google and other third-party vendors use cookies to show you our ads on other websites and apps based on your past visits to this website. You can opt out of Google's use of cookies for personalised ads at [Google Ads Settings](https://adssettings.google.com), and of other vendors' use of cookies at the [Network Advertising Initiative opt-out page](https://optout.networkadvertising.org). You can also stop Google Analytics from collecting your data with the [Google Analytics opt-out browser add-on](https://tools.google.com/dlpage/gaoptout).
+With your permission, we use remarketing in Google Ads, Google Analytics and Meta (Facebook and Instagram) to show our ads to people who have visited our website. Google and other third-party vendors use cookies to show you our ads on other websites and apps based on your past visits to this website. You can opt out of Google's use of cookies for personalised ads at [Google Ads Settings](https://adssettings.google.com), and of other vendors' use of cookies at the [Network Advertising Initiative opt-out page](https://optout.networkadvertising.org). You can also stop Google Analytics from collecting your data with the [Google Analytics opt-out browser add-on](https://tools.google.com/dlpage/gaoptout). To control ads you see on Facebook and Instagram, use your [Meta ad preferences](https://www.facebook.com/adpreferences/).
 
 ## Legal bases (for visitors in the UK and European Economic Area)
 
@@ -178,7 +182,7 @@ Cookies are small text files a website stores in your browser. Similar technolog
 
 Analytics, advertising and live chat technologies stay off until you choose to allow them. We use Google Consent Mode, which tells Google's tags whether you have agreed; without your consent they do not set analytics or advertising cookies.
 
-If you allow advertising cookies and we use remarketing, Google and other ad vendors may also set their own cookies, on their own websites' domains, to show you our ads elsewhere. See the Remarketing section of our [Privacy Policy](/privacy-policy) for how to opt out.
+If you allow advertising cookies and we use remarketing, Google, Meta and other ad vendors may also set their own cookies, on their own websites' domains, to show you our ads elsewhere. See the Remarketing section of our [Privacy Policy](/privacy-policy) for how to opt out.
 
 ## Cookies and storage we use
 
@@ -189,6 +193,7 @@ If you allow advertising cookies and we use remarketing, Google and other ad ven
 | Spam protection (Cloudflare Turnstile), if enabled | Essential | Protects our forms from automated spam | Session |
 | _ga, _ga_* | Analytics, with consent | Google Analytics: distinguishes visits and measures page use | Up to 2 years |
 | _gcl_au, _gcl_aw and related | Advertising, with consent | Google Ads: measures which ads lead to enquiries | Up to 90 days |
+| _fbp | Advertising, with consent | Meta Pixel: measures which Facebook and Instagram ads lead to enquiries | Up to 90 days |
 | Live chat cookies | Live chat, with consent | Keeps your chat conversation, set by our chat provider | Set by the provider |
 
 Staff who sign in to our admin area also receive an essential session cookie, which is not used on public pages.

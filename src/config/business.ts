@@ -34,6 +34,7 @@ export interface BusinessInfo {
   TARGET_MARKETS: string;
   GOOGLE_TAG_MANAGER_ID: string;
   GOOGLE_ADS_CONVERSION_ID: string;
+  META_PIXEL_ID: string;
   CONSULTATION_BOOKING_URL: string;
   OPERATING_HOURS: string;
   REGISTRATION_NUMBER: string;
@@ -78,6 +79,9 @@ export const BUSINESS: BusinessInfo = {
 
   /** Env: GOOGLE_ADS_CONVERSION_ID. [ENTER CONVERSION ID], e.g. "AW-123456789". */
   GOOGLE_ADS_CONVERSION_ID: "",
+
+  /** Env: META_PIXEL_ID. The Meta (Facebook/Instagram) pixel, the "Epicsoft" dataset in Events Manager. Public, not a secret. Loads only after advertising consent. */
+  META_PIXEL_ID: "2371921176929805",
 
   /** Env: CONSULTATION_BOOKING_URL. [ENTER BOOKING LINK], e.g. a Calendly or Cal.com scheduling page. */
   CONSULTATION_BOOKING_URL: "",

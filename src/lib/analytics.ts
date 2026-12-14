@@ -36,9 +36,40 @@ export function sanitizeParams(params: Params): Record<string, string | number |
   return clean;
 }
 
+/**
+ * The Meta Pixel standard event for one of our events, with only non-personal
+ * details. Returns null for events Meta doesn't need (they would double-count).
+ */
+export function metaEventFor(
+  event: TrackedEvent,
+  clean: Record<string, string | number | boolean>,
+): [name: "Lead" | "Contact" | "Schedule", data: Record<string, string>] | null {
+  const text = (value: unknown) => (typeof value === "string" ? value : "");
+  switch (event) {
+    case "generate_lead": {
+      const data: Record<string, string> = {};
+      if (text(clean.form_type)) data.content_category = text(clean.form_type);
+      if (text(clean.service)) data.content_name = text(clean.service);
+      return ["Lead", data];
+    }
+    case "phone_click":
+      return ["Contact", { content_name: "phone" }];
+    case "whatsapp_click":
+      return ["Contact", { content_name: "whatsapp" }];
+    case "email_click":
+      return ["Contact", { content_name: "email" }];
+    case "consultation_booked":
+      return ["Schedule", {}];
+    default:
+      return null;
+  }
+}
+
 interface TrackingWindow {
   dataLayer?: unknown[];
   gtag?: (...args: unknown[]) => void;
+  /** Present only after the visitor allows advertising cookies (see MetaPixel). */
+  fbq?: (...args: unknown[]) => void;
   __epicsoftTracking?: { mode: "gtm" | "gtag" | "none"; adsId?: string; labels?: Record<string, string> };
 }
 
@@ -48,6 +79,9 @@ export function track(event: TrackedEvent, params: Params = {}) {
   const clean = sanitizeParams(params);
   w.dataLayer = w.dataLayer || [];
   w.dataLayer.push({ event, ...clean });
+
+  const meta = metaEventFor(event, clean);
+  if (meta && typeof w.fbq === "function") w.fbq("track", meta[0], meta[1]);
 
   const config = w.__epicsoftTracking;
   if (config?.mode === "gtag" && typeof w.gtag === "function") {

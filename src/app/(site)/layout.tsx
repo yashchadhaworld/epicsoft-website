@@ -1,5 +1,5 @@
 import { ConsentManager } from "@/components/analytics/consent-manager";
-import { AttributionTracker, LiveChat } from "@/components/analytics/site-scripts";
+import { AttributionTracker, LiveChat, MetaPixel } from "@/components/analytics/site-scripts";
 import { FloatingWhatsApp, MobileContactBar } from "@/components/layout/contact-widgets";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -37,6 +37,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <FloatingWhatsApp number={contact.whatsapp} leftSide={chatEnabled} />
       <ConsentManager showFunctional={chatEnabled} />
       <AttributionTracker />
+      {siteConfig.tracking.metaPixelId ? <MetaPixel pixelId={siteConfig.tracking.metaPixelId} /> : null}
       {chatEnabled ? <LiveChat provider={chat.provider as "crisp" | "tawk" | "hubspot"} id={chat.id} /> : null}
     </>
   );

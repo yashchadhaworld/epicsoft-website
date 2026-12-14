@@ -141,6 +141,10 @@ No testimonials, client logos, case studies, team profiles, certifications, part
 - **Business identity:** the footer, About page, contact page and legal pages name both companies (Epicfash Global LLC and Epicfash Pvt Ltd), with addresses, phone numbers and email. Google asks advertisers to show up-to-date contact information and an About page.
 - **Before submitting ads:** make sure the business name, address and website on your Google Ads account, billing profile and advertiser verification match what the site shows.
 
+### Meta (Facebook and Instagram) ads
+
+The Meta Pixel (dataset "Epicsoft", ID 2371921176929805) is on every public page. It loads after a visitor allows advertising cookies and sends `PageView`, `Lead`, `Contact` and `Schedule`. Still to do in Meta: keep **Automatic advanced matching** off (Events Manager → the dataset → Settings) unless the privacy policy is updated first, optimise lead campaigns for `Lead`, and verify your own domain once it's connected.
+
 ### Still to do in your Google accounts
 
 | Step | What to do |
